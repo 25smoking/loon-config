@@ -128,7 +128,7 @@ FINAL, 漏网之鱼
 # 1. 局域网与私有地址直连（最高优先级，no-resolve，零延迟放行内网）
 https://raw.githubusercontent.com/25smoking/loon-config/main/rules/LAN.list, policy=DIRECT, tag=局域网直连, enabled=true
 
-# 2. 广告与国内 HTTPDNS 拦截（提权至国内直连之前：秋风广告 + category-ads-all + 防HTTPDNS + B站PCDN屏蔽）
+# 2. 广告与 PCDN 拦截（提权至国内直连之前：秋风广告 + category-ads-all + B站PCDN屏蔽；HTTPDNS 由置顶插件拦截）
 https://raw.githubusercontent.com/25smoking/loon-config/main/rules/AdBlock.list, policy=AdBlock, tag=广告拦截, enabled=true
 
 # 3. 海外 AI 置顶（排在国内直连、Google、Microsoft 之前，防 Gemini/Copilot/AI域名被抢匹配）
@@ -166,6 +166,19 @@ iosapps.itunes.apple.com = iosapps.itunes.apple.com.download.ks-cdn.com
 [Script]
 
 [Plugin]
-# 如需 App 内深度去广告，可在 Safari 打开 https://hub.kelee.one 按需一键安装（开启 MitM + 证书信任后生效）
+# 可莉原版自带核心插件集（策略已适配绑定至「默认代理」）
+https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx, pin=true, enabled=true
+https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx, pin=true, enabled=true
+https://kelee.one/Tool/Loon/Lpx/QuickSearch.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Node_detection_tool.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/TestFlightRegionUnlock.lpx, policy=DIRECT, enabled=false
+https://kelee.one/Tool/Loon/Lpx/BoxJs.lpx, policy=默认代理, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Sub-Store.lpx, policy=默认代理, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Script-Hub.lpx, policy=默认代理, enabled=true
+# 更多按 App 细分的去广告插件可在 Safari 打开 https://hub.kelee.one 按需一键安装
 
 [Mitm]
+hostname =
+ca-p12 =
+ca-passphrase =
+skip-server-cert-verify = false

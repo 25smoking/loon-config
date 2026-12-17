@@ -24,7 +24,7 @@ https://raw.githubusercontent.com/25smoking/loon-config/main/Loon.lcf
   - `#1 ~ #17` 规则集内所有 IP 规则均强制携带 `no-resolve`，在命中 `#17 Global (geolocation-!cn)` 之前**零提前 DNS 解析**。
 - **100% 纯正 `MetaCubeX/meta-rules-dat` + `TG-Twilight/AWAvenue-Ads-Rule` 上游（与 `AIsouler/MyClash` 同源）**：
   1. `LAN` 局域网与私有网段直连（`no-resolve`）
-  2. `AdBlock` 提权至国内直连之前（**秋风去广告 + MetaCubeX category-ads-all + 18 条防国内 App HTTPDNS + B站 PCDN 屏蔽**，零误杀国内视频）
+  2. `AdBlock` 提权至国内直连之前（**秋风去广告 + MetaCubeX category-ads-all + B站下行 PCDN 屏蔽**，零误杀国内视频；防国内 App HTTPDNS 与广告联盟 SDK 交由内置置顶插件 `Block_HTTPDNS.lpx` + `BlockAdvertisers.lpx` 原生处理）
   3. `AI` 置顶（排在 `DirectCN` / `Google` / `Microsoft` 之前，防 Gemini、Copilot 等被抢匹配，默认 `美国`）
   4. `DirectCN` 国内直连（`geolocation-cn` + 游戏国服下载 CDN + 群晖 + Nvidia@CN + Apple@CN + Microsoft@CN + Google FCM 推送 + `fsend.cn` / `ctaiot.com`）
   5. 精选 14 组分流（`GitHub` 与 `游戏` 排在 `Microsoft` 前防 Xbox/Bethesda/Steam云存档被吞，`Spotify` 排在 `流媒体` 前防被吞，`Apple` 在 iOS 默认 `DIRECT` 省流量保推送并支持一键切代理）

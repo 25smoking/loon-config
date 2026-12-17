@@ -21,29 +21,9 @@ RULES_DIR = ROOT / 'rules'
 METACUBEX = 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo'
 AWAVENUE = 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list'
 
-# Custom rules carried over from user's Bettbox / Mihomo setup
+# Custom ad/PCDN rules (HTTPDNS blocking is now handled natively by Kelee's Block_HTTPDNS.lpx plugin)
 CUSTOM_ADBLOCK = [
-    # 国内大厂 HTTPDNS 域名（防止绕过域名去广告）
-    'DOMAIN,httpdns.alicdn.com',
-    'DOMAIN,httpdns-api.aliyuncs.com',
-    'DOMAIN,httpdns-sc.aliyuncs.com',
-    'DOMAIN,httpdns.meituan.com',
-    'DOMAIN,httpdns.baidu.com',
-    'DOMAIN,httpsdns.baidu.com',
-    'DOMAIN,httpdns.baidubce.com',
-    'DOMAIN,httpdns.bilivideo.com',
-    'DOMAIN,httpdns.c.cdnhwc2.com',
-    'DOMAIN,httpdns.push.oppomobile.com',
-    'DOMAIN,httpdns.volcengineapi.com',
-    'DOMAIN,doh.iqiyi.com',
-    'DOMAIN,lofter.httpdns.c.163.com',
-    'DOMAIN,music.httpdns.c.163.com',
-    # 国内大厂内置 HTTPDNS 纯 IP 端点（不影响 223.5.5.5 / 119.29.29.29 / 1.12.12.12）
-    'IP-CIDR,203.107.1.0/24,no-resolve',
-    'IP-CIDR,119.29.29.98/31,no-resolve',
-    'IP-CIDR,180.76.76.112/32,no-resolve',
-    'IP-CIDR,180.76.76.200/32,no-resolve',
-    # 屏蔽哔哩哔哩 PCDN（防卡顿与偷跑上传）
+    # 屏蔽哔哩哔哩下行 PCDN（免 MitM 兜底，防视频卡顿与后台偷跑上传）
     'DOMAIN-SUFFIX,mcdn.bilivideo.com',
     'DOMAIN-SUFFIX,mcdn.bilivideo.cn',
     'DOMAIN-SUFFIX,szbdyd.com',

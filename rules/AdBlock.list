@@ -1,6 +1,6 @@
 # Rule Set: AdBlock
 # Description: 秋风去广告 + MetaCubeX category-ads-all + 防国内HTTPDNS + B站PCDN屏蔽
-# Total Rules: 1662
+# Total Rules: 1644
 
 DOMAIN,1500020991.vodplayer.wxamedia.com
 DOMAIN,1500022744.vodplayer.wxamedia.com
@@ -342,7 +342,6 @@ DOMAIN,datacollection.uve.weibo.com
 DOMAIN,de.tynt.com
 DOMAIN,dlogs.bwton.com
 DOMAIN,dm.toutiao.com
-DOMAIN,doh.iqiyi.com
 DOMAIN,domain.aishengji.com
 DOMAIN,download.changhong.upgrade2.huan.tv
 DOMAIN,downloadxml.changhong.upgrade2.huan.tv
@@ -407,19 +406,8 @@ DOMAIN,hlog.bigda.com
 DOMAIN,hotupgrade.hpplay.cn
 DOMAIN,houyi.kkmh.com
 DOMAIN,hpplay.cdn.cibn.cc
-DOMAIN,httpdns-api.aliyuncs.com
-DOMAIN,httpdns-sc.aliyuncs.com
-DOMAIN,httpdns.alicdn.com
-DOMAIN,httpdns.baidu.com
-DOMAIN,httpdns.baidubce.com
 DOMAIN,httpdns.bcelive.com
-DOMAIN,httpdns.bilivideo.com
-DOMAIN,httpdns.c.cdnhwc2.com
-DOMAIN,httpdns.meituan.com
 DOMAIN,httpdns.ocloud.oppomobile.com
-DOMAIN,httpdns.push.oppomobile.com
-DOMAIN,httpdns.volcengineapi.com
-DOMAIN,httpsdns.baidu.com
 DOMAIN,hugelog.fcbox.com
 DOMAIN,huichuan-mc.sm.cn
 DOMAIN,huichuan.sm.cn
@@ -488,7 +476,6 @@ DOMAIN,lives.l.ott.video.qq.com
 DOMAIN,livewebbs2pcdn.msstatic.com
 DOMAIN,lm10111.jtrincc.cn
 DOMAIN,loading-cmp.hismarttv.com
-DOMAIN,lofter.httpdns.c.163.com
 DOMAIN,log-api-mn.huxiu.com
 DOMAIN,log-api.huxiu.com
 DOMAIN,log-auth.zztfly.com
@@ -571,7 +558,6 @@ DOMAIN,msg-cmp.hismarttv.com
 DOMAIN,mssdk.volces.com
 DOMAIN,mssdk.zijieapi.com
 DOMAIN,mtj.baidu.com
-DOMAIN,music.httpdns.c.163.com
 DOMAIN,nadvideo2.baidu.com
 DOMAIN,new-adv.ozon.ru
 DOMAIN,newvoice.chiq5.smart-tv.cn
@@ -1651,16 +1637,12 @@ IP-CIDR,111.20.26.186/32,no-resolve
 IP-CIDR,112.84.130.73/32,no-resolve
 IP-CIDR,116.142.251.100/32,no-resolve
 IP-CIDR,116.177.251.215/32,no-resolve
-IP-CIDR,119.29.29.98/31,no-resolve
 IP-CIDR,120.77.173.114/32,no-resolve
 IP-CIDR,123.56.23.22/32,no-resolve
 IP-CIDR,14.29.101.160/32,no-resolve
 IP-CIDR,14.29.101.168/32,no-resolve
 IP-CIDR,14.29.101.169/32,no-resolve
-IP-CIDR,180.76.76.112/32,no-resolve
-IP-CIDR,180.76.76.200/32,no-resolve
 IP-CIDR,182.254.116.116/32,no-resolve
-IP-CIDR,203.107.1.0/24,no-resolve
 IP-CIDR,203.205.137.89/32,no-resolve
 IP-CIDR,218.77.192.51/32,no-resolve
 IP-CIDR,38.190.225.166/32,no-resolve
