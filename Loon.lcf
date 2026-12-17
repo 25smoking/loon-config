@@ -49,8 +49,8 @@ bypass-tun = 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/
 [Proxy]
 
 [Remote Proxy]
-# Sub-Store 本地虚拟组合订阅（零真实链接与密钥，由本机 Sub-Store 插件配合私密 Gist 本地拦截合并，更新配置免手填）
-主力合并 = https://sub.store/download/collection/all?target=Loon, parser-enabled=false, udp=true, fast-open=false, vmess-aead=true, enabled=true
+# Sub-Store 本地虚拟组合订阅（零真实链接与密钥；开启 block-quic=true 防晚高峰运营商 UDP 限速并保障 YouTube 等去广告不漏网）
+主力合并 = https://sub.store/download/collection/all?target=Loon, parser-enabled=false, udp=true, block-quic=true, fast-open=false, vmess-aead=true, enabled=true
 
 [Remote Filter]
 # 全局有效节点池（剔除流量/到期/官网/群组等非节点公告项）
@@ -125,6 +125,8 @@ AdBlock = select, REJECT, DIRECT, img-url=https://raw.githubusercontent.com/Kool
 其他地区 = select, 其他地区池, 自动选择, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/World_Map.png
 
 [Rule]
+# 可莉插件源域名国内直连可达，强制直连避免冷启动无节点时拉取插件卡死
+DOMAIN-SUFFIX, kelee.one, DIRECT
 # 本地最高优先级规则可写在此处（FINAL 必须留在末尾）
 FINAL, 漏网之鱼
 
@@ -170,16 +172,36 @@ iosapps.itunes.apple.com = iosapps.itunes.apple.com.download.ks-cdn.com
 [Script]
 
 [Plugin]
-# 可莉原版自带核心插件集（策略已适配绑定至「默认代理」）
+# ==================== 1. 底层防绕过与订阅基础设施 ====================
 https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx, pin=true, enabled=true
 https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx, pin=true, enabled=true
-https://kelee.one/Tool/Loon/Lpx/QuickSearch.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Node_detection_tool.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/TestFlightRegionUnlock.lpx, policy=DIRECT, enabled=false
 https://kelee.one/Tool/Loon/Lpx/BoxJs.lpx, policy=默认代理, enabled=true
 https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Loon.plugin, policy=默认代理, enabled=true
 https://kelee.one/Tool/Loon/Lpx/Script-Hub.lpx, policy=默认代理, enabled=true
-# 更多按 App 细分的去广告插件可在 Safari 打开 https://hub.kelee.one 按需一键安装
+https://kelee.one/Tool/Loon/Lpx/Node_detection_tool.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/QuickSearch.lpx, enabled=true
+
+# ==================== 2. Apple 原生增强（天气 / 地图 / TestFlight） ====================
+https://kelee.one/Tool/Loon/Lpx/AppleWeatherEnhancer.lpx, enabled=true
+https://raw.githubusercontent.com/NSRingo/MapKit/main/modules/iRingo.MapKit.Rewrite.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/TestFlightRegionUnlock.lpx, policy=DIRECT, enabled=true
+
+# ==================== 3. 海外影音增强（Spotify 免随机去广告+双语歌词 / YouTube 去广告+后台画中画） ====================
+https://kelee.one/Tool/Loon/Lpx/Spotify_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Spotify_lyrics_translation.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/YouTube_remove_ads.lpx, enabled=true
+
+# ==================== 4. 国内高频 App 去广告与外链解锁（写入 lcf 永不丢失） ====================
+https://kelee.one/Tool/Loon/Lpx/Bilibili_remove_ads.lpx, policy=默认代理, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Amap_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Weibo_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Zhihu_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/RedPaper_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Cainiao_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/12306_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Tieba_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Weixin_external_links_unlock.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/QQ_Redirect.lpx, enabled=true
 
 [Mitm]
 # 不写空的 ca-p12 / ca-passphrase，防止从 URL 更新配置时冲掉本机已安装并信任的 Loon MitM 根证书
