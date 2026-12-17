@@ -1,5 +1,5 @@
 # Rule Set: AdBlock
-# Description: 秋风去广告 + MetaCubeX category-ads-all + 防国内HTTPDNS + B站PCDN屏蔽
+# Description: 秋风去广告 + MetaCubeX category-ads-all + B站PCDN屏蔽（HTTPDNS由置顶插件拦截）
 # Total Rules: 1644
 
 DOMAIN,1500020991.vodplayer.wxamedia.com

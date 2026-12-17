@@ -20,6 +20,7 @@ RULES_DIR = ROOT / 'rules'
 
 METACUBEX = 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo'
 AWAVENUE = 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list'
+SUKKA_DOMESTIC = 'https://ruleset.skk.moe/List/non_ip/domestic.conf'
 
 # Custom ad/PCDN rules (HTTPDNS blocking is now handled natively by Kelee's Block_HTTPDNS.lpx plugin)
 CUSTOM_ADBLOCK = [
@@ -63,7 +64,8 @@ CUSTOM_EMBY = [
 ]
 
 # Ordered strictly in Loon [Remote Rule] evaluation order!
-# Every IP rule in #1..#17 is enforced with `no-resolve` so NO premature local DNS query occurs before #18 ChinaIP.
+# Every IP & GEOIP rule across ALL 18 rule sets (#1..#18) is enforced with `no-resolve`
+# so unlisted overseas domains NEVER trigger local Chinese DNS resolution.
 TARGETS = OrderedDict([
     ('LAN', {
         'desc': '局域网与私有地址直连（no-resolve）',
@@ -74,7 +76,7 @@ TARGETS = OrderedDict([
         'force_no_resolve': True,
     }),
     ('AdBlock', {
-        'desc': '秋风去广告 + MetaCubeX category-ads-all + 防国内HTTPDNS + B站PCDN屏蔽',
+        'desc': '秋风去广告 + MetaCubeX category-ads-all + B站PCDN屏蔽（HTTPDNS由置顶插件拦截）',
         'sources': [
             ('loon', AWAVENUE),
             ('meta_domain', f'{METACUBEX}/geosite/category-ads-all.list'),
@@ -92,9 +94,10 @@ TARGETS = OrderedDict([
         'force_no_resolve': True,
     }),
     ('DirectCN', {
-        'desc': '国内域名直连（geolocation-cn + 游戏国服CDN + 群晖 + Nvidia@CN + Apple@CN + Microsoft@CN）',
+        'desc': '国内域名直连（MetaCubeX geolocation-cn + Sukka domestic 核心国内大厂库[自动剔除海外冲突] + 游戏国服CDN + 群晖 + Nvidia@CN + Apple@CN + Microsoft@CN）',
         'sources': [
             ('meta_domain', f'{METACUBEX}/geosite/geolocation-cn.list'),
+            ('sukka_loon', SUKKA_DOMESTIC),
             ('meta_domain', f'{METACUBEX}/geosite/category-games@cn.list'),
             ('meta_domain', f'{METACUBEX}/geosite/synology.list'),
             ('meta_domain', f'{METACUBEX}/geosite/nvidia@cn.list'),
@@ -102,6 +105,10 @@ TARGETS = OrderedDict([
             ('meta_domain', f'{METACUBEX}/geosite/microsoft@cn.list'),
         ],
         'extra': CUSTOM_DIRECT_CN,
+        'exclude_conflicts_from': [
+            'AI', 'YouTube', 'Google', 'GitHub', 'Game',
+            'Telegram', 'TikTok', 'Social', 'Spotify', 'Emby', 'Streaming',
+        ],
         'force_no_resolve': True,
     }),
     ('YouTube', {
@@ -173,6 +180,10 @@ TARGETS = OrderedDict([
         'sources': [
             ('meta_domain', f'{METACUBEX}/geosite/tiktok.list'),
         ],
+        'extra': [
+            'DOMAIN-SUFFIX,byteoversea.com',
+            'DOMAIN-SUFFIX,ibytedtos.com',
+        ],
         'force_no_resolve': True,
     }),
     ('Social', {
@@ -230,10 +241,10 @@ TARGETS = OrderedDict([
         'force_no_resolve': True,
     }),
     ('ChinaIP', {
-        'desc': '国内 IP 归属地兜底直连（调用 Loon 内置高速二进制 MMDB，唯一允许触发解析的国内兜底项）',
+        'desc': '国内 IP 归属地兜底直连（强制 no-resolve，仅匹配纯 IP 请求，彻底杜绝未知海外域名触发本地中国 DNS 泄露）',
         'sources': [],
-        'extra': ['GEOIP,CN'],
-        'force_no_resolve': False,
+        'extra': ['GEOIP,CN,no-resolve'],
+        'force_no_resolve': True,
     }),
 ])
 
@@ -394,28 +405,53 @@ def main():
     earlier_exact = set()
     total_rules = 0
 
-    for name, cfg in TARGETS.items():
-        force_nr = cfg.get('force_no_resolve', True)
-        items = []
-
-        for kind, url in cfg['sources']:
+    def extract_target_raw_items(cfg_obj, conflict_sufs=None, conflict_exact=None):
+        f_nr = cfg_obj.get('force_no_resolve', True)
+        collected = []
+        for kind, url in cfg_obj['sources']:
             text = fetched[url]
             for raw in text.splitlines():
                 if kind == 'loon':
-                    norm = normalize_loon_line(raw, force_nr)
+                    norm = normalize_loon_line(raw, f_nr)
+                elif kind == 'sukka_loon':
+                    if 'sukk4w.skk.moe' in raw:
+                        continue
+                    norm = normalize_loon_line(raw, f_nr)
+                    if norm and (conflict_sufs or conflict_exact):
+                        parts = norm.split(',', 1)
+                        if parts[0] in ('DOMAIN', 'DOMAIN-SUFFIX'):
+                            dom = parts[1]
+                            dparts = dom.split('.')
+                            if (conflict_exact and f'DOMAIN,{dom}' in conflict_exact) or (
+                                conflict_sufs and any('.'.join(dparts[i:]) in conflict_sufs for i in range(len(dparts)))
+                            ):
+                                continue
                 elif kind == 'meta_domain':
                     norm = normalize_meta_domain_line(raw)
                 elif kind == 'meta_ip':
-                    norm = normalize_meta_ip_line(raw, force_nr)
+                    norm = normalize_meta_ip_line(raw, f_nr)
                 else:
                     raise ValueError(f'Unknown source kind: {kind}')
                 if norm:
-                    items.append(norm)
-
-        for raw in cfg.get('extra', []):
-            norm = normalize_loon_line(raw, force_nr)
+                    collected.append(norm)
+        for raw in cfg_obj.get('extra', []):
+            norm = normalize_loon_line(raw, f_nr)
             if norm:
-                items.append(norm)
+                collected.append(norm)
+        return collected
+
+    for name, cfg in TARGETS.items():
+        conflict_sufs = set()
+        conflict_exact = set()
+        for other_name in cfg.get('exclude_conflicts_from', []):
+            for r in extract_target_raw_items(TARGETS[other_name]):
+                if r.startswith('DOMAIN-SUFFIX,'):
+                    conflict_sufs.add(r.split(',', 1)[1])
+                elif r.startswith('DOMAIN,'):
+                    conflict_exact.add(r)
+                    conflict_sufs.add(r.split(',', 1)[1])
+
+        items = extract_target_raw_items(cfg, conflict_sufs=conflict_sufs, conflict_exact=conflict_exact)
 
         if cfg.get('strip_earlier_duplicates'):
             final_rules = dedupe_and_sort(items, covered_suffixes=earlier_suffixes, covered_exact=earlier_exact)

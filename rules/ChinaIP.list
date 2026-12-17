@@ -1,5 +1,5 @@
 # Rule Set: ChinaIP
-# Description: 国内 IP 归属地兜底直连（调用 Loon 内置高速二进制 MMDB，唯一允许触发解析的国内兜底项）
+# Description: 国内 IP 归属地兜底直连（强制 no-resolve，仅匹配纯 IP 请求，彻底杜绝未知海外域名触发本地中国 DNS 泄露）
 # Total Rules: 1
 
-GEOIP,CN
+GEOIP,CN,no-resolve
