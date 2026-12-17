@@ -14,17 +14,17 @@
 ip-mode = v4-only
 ipv6-vif = off
 
-# 纯 IP 加密 DNS（不写 dns-server 即完全禁用明文 UDP 53 与运营商 system DNS）
-doh-server = https://223.5.5.5/dns-query, https://1.12.12.12/dns-query
-doh3-server = h3://223.5.5.5/dns-query, h3://223.6.6.6/dns-query
+# 4 路异构大厂纯 IP 加密 DNS（阿里 H3 + 腾讯 DoH + 360联通骨干 DoH + IBM Quad9-ECS DoH，全部通过严格 IP 证书校验且支持国内就近 CDN）
+doh3-server = h3://223.5.5.5/dns-query
+doh-server = https://1.12.12.12/dns-query, https://123.125.81.6/dns-query, https://9.9.9.11/dns-query
 
-# 隐私与连接行为
+# 隐私与连接行为（日常无感切换：策略变更不断开既有长连接）
 sni-sniffing = true
 disable-stun = true
 dns-reject-mode = LoopbackIP
 domain-reject-mode = DNS
 udp-fallback-mode = REJECT
-disconnect-on-policy-change = true
+disconnect-on-policy-change = false
 interface-mode = auto
 test-timeout = 5
 
@@ -79,7 +79,7 @@ bypass-tun = 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/
 [Proxy Group]
 # ==================== 核心入口策略组（严格无环 DAG） ====================
 默认代理 = select, 自动选择, 香港, 日本, 美国, 新加坡, 台湾, 家宽节点, 低倍率节点, 其他地区, 全部手动, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
-自动选择 = url-test, 自动优选池, url=http://www.gstatic.com/generate_204, interval=600, tolerance=50, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png
+自动选择 = url-test, 自动优选池, url=http://www.gstatic.com/generate_204, interval=1800, tolerance=50, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png
 全部手动 = select, 全部有效节点, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Static.png
 
 # ==================== 精选 14 组分流策略 ====================
@@ -101,19 +101,19 @@ AdBlock = select, REJECT, DIRECT, img-url=https://raw.githubusercontent.com/Kool
 
 # ==================== 地区与功能节点组（均带非空回退兜底） ====================
 香港 = select, 香港-自动, 香港-全部, 自动选择, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
-香港-自动 = url-test, 香港-优选池, url=http://www.gstatic.com/generate_204, interval=600, tolerance=50, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
+香港-自动 = url-test, 香港-优选池, url=http://www.gstatic.com/generate_204, interval=1800, tolerance=50, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
 
 日本 = select, 日本-自动, 日本-全部, 自动选择, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
-日本-自动 = url-test, 日本-优选池, url=http://www.gstatic.com/generate_204, interval=600, tolerance=50, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
+日本-自动 = url-test, 日本-优选池, url=http://www.gstatic.com/generate_204, interval=1800, tolerance=50, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
 
 美国 = select, 美国-自动, 美国-全部, 自动选择, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
-美国-自动 = url-test, 美国-优选池, url=http://www.gstatic.com/generate_204, interval=600, tolerance=50, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
+美国-自动 = url-test, 美国-优选池, url=http://www.gstatic.com/generate_204, interval=1800, tolerance=50, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
 
 新加坡 = select, 新加坡-自动, 新加坡-全部, 自动选择, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
-新加坡-自动 = url-test, 新加坡-优选池, url=http://www.gstatic.com/generate_204, interval=600, tolerance=50, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
+新加坡-自动 = url-test, 新加坡-优选池, url=http://www.gstatic.com/generate_204, interval=1800, tolerance=50, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
 
 台湾 = select, 台湾-自动, 台湾-全部, 自动选择, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Taiwan.png
-台湾-自动 = url-test, 台湾-优选池, url=http://www.gstatic.com/generate_204, interval=600, tolerance=50, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Taiwan.png
+台湾-自动 = url-test, 台湾-优选池, url=http://www.gstatic.com/generate_204, interval=1800, tolerance=50, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Taiwan.png
 
 家宽节点 = select, 家宽节点池, 自动选择, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Server.png
 低倍率节点 = select, 低倍率节点池, 自动选择, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Available.png

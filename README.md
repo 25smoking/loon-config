@@ -19,7 +19,8 @@ https://raw.githubusercontent.com/25smoking/loon-config/main/Loon.lcf
 ## 核心架构与设计细节
 
 - **纯 IP 加密 DNS（零 `system` 明文泄露，无任何应试探测白名单）**：
-  - 移除 `dns-server = system`（Loon 官方机制：不配置 `dns-server` 即完全禁用明文 UDP 53 与系统运营商 DNS），仅启用纯 IP 加密 **`doh-server`**（`223.5.5.5` / `1.12.12.12`）与 **`doh3-server`**。
+  - 移除 `dns-server = system`（Loon 官方机制：不配置 `dns-server` 即完全禁用明文 UDP 53 与系统运营商 DNS），启用 **4 家异构大厂纯 IP 加密通道**：阿里云 HTTP/3（`h3://223.5.5.5/dns-query`）、腾讯云 DNSPod（`https://1.12.12.12/dns-query`）、360 联通骨干安全 DNS（`https://123.125.81.6/dns-query`）、IBM Quad9 ECS 版（`https://9.9.9.11/dns-query`，支持国内就近 CDN）。
+  - `disconnect-on-policy-change = false` + `interval = 1800`（30 分钟低频后台测速），保障日常长连接不断流、低功耗无感运行。
   - `ip-mode = v4-only` + `ipv6-vif = off` + `disable-stun = true`，阻断双栈 IPv6 与 WebRTC STUN 旁路泄露。
   - `#1 ~ #17` 规则集内所有 IP 规则均强制携带 `no-resolve`，在命中 `#17 Global (geolocation-!cn)` 之前**零提前 DNS 解析**。
 - **100% 纯正 `MetaCubeX/meta-rules-dat` + `TG-Twilight/AWAvenue-Ads-Rule` 上游（与 `AIsouler/MyClash` 同源）**：
