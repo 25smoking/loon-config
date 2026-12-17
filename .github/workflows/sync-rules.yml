@@ -1,0 +1,37 @@
+name: Sync Upstream Loon Rules
+
+on:
+  schedule:
+    # 每天北京时间 04:00 (UTC 20:00) 自动跟随上游更新
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Sync & normalize rules from upstreams
+        run: python3 scripts/sync_rules.py
+
+      - name: Commit & push if rules changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain rules/)" ]; then
+            git add rules/
+            git commit -m "chore(rules): auto sync upstream Loon rules ($(date -u '+%Y-%m-%d'))"
+            git push
+          else
+            echo "No rule changes detected."
+          fi
