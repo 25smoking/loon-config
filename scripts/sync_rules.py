@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
 """
 Auto-sync & normalize upstream proxy rule lists into clean iOS Loon native .list files.
-Upstreams (all daily/actively maintained):
-  - Repcz/Tool (branch X, native Loon rules)
-  - TG-Twilight/AWAvenue-Ads-Rule (domestic app ad-blocking)
-  - MetaCubeX/meta-rules-dat (branch meta, geosite domain lists)
+Upstreams (100% aligned with AIsouler/MyClash & Bettbox, daily updated):
+  - MetaCubeX/meta-rules-dat (branch meta: geosite & geoip)
+  - TG-Twilight/AWAvenue-Ads-Rule (domestic app ad-blocking, zero false-positive)
 """
 
 import ipaddress
-import os
 import re
 import ssl
 import sys
+from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -19,7 +18,6 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parent.parent
 RULES_DIR = ROOT / 'rules'
 
-REPCZ = 'https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules'
 METACUBEX = 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo'
 AWAVENUE = 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list'
 
@@ -54,17 +52,28 @@ CUSTOM_ADBLOCK = [
 ]
 
 CUSTOM_DIRECT_CN = [
+    'DOMAIN-SUFFIX,cn',
     'DOMAIN,fsend.cn',
     'DOMAIN,international-gfe.download.nvidia.com',
     'DOMAIN-SUFFIX,ctaiot.com',
+    # Google FCM 推送直连（保障国内通知及时到达）
+    'DOMAIN,mtalk.google.com',
+    'DOMAIN,alt1-mtalk.google.com',
+    'DOMAIN,alt2-mtalk.google.com',
+    'DOMAIN,alt3-mtalk.google.com',
+    'DOMAIN,alt4-mtalk.google.com',
+    'DOMAIN,alt5-mtalk.google.com',
+    'DOMAIN,alt6-mtalk.google.com',
+    'DOMAIN,alt7-mtalk.google.com',
+    'DOMAIN,alt8-mtalk.google.com',
 ]
 
 CUSTOM_AI = [
     'DOMAIN,cdn.usefathom.com',
     'DOMAIN-SUFFIX,intercom.io',
     'DOMAIN-SUFFIX,intercomcdn.com',
-    'DOMAIN-SUFFIX,githubcopilot.com',
-    'DOMAIN,copilot-proxy.githubusercontent.com',
+    'DOMAIN-SUFFIX,antigravity.google',
+    'DOMAIN-SUFFIX,antigravity-unleash.goog',
 ]
 
 CUSTOM_EMBY = [
@@ -73,188 +82,180 @@ CUSTOM_EMBY = [
     'DOMAIN-KEYWORD,emby',
 ]
 
-CUSTOM_PREVENT_DNS_LEAKS = [
-    'DOMAIN-SUFFIX,ip.net.coffee',
-    'DOMAIN-SUFFIX,browserleaks.com',
-    'DOMAIN-SUFFIX,ipleak.net',
-    'DOMAIN-SUFFIX,dnsleaktest.com',
-    'DOMAIN-SUFFIX,dnscheck.tools',
-    'DOMAIN-SUFFIX,browserscan.net',
-    'DOMAIN-SUFFIX,whoer.net',
-]
-
-# Rule targets: name -> config dict
-TARGETS = {
-    'LAN': {
-        'desc': '局域网与私有网段直连（强制 no-resolve）',
+# Ordered strictly in Loon [Remote Rule] evaluation order!
+# Every IP rule in #1..#17 is enforced with `no-resolve` so NO premature local DNS query occurs before #18 ChinaIP.
+TARGETS = OrderedDict([
+    ('LAN', {
+        'desc': '局域网与私有地址直连（no-resolve）',
         'sources': [
-            ('loon', f'{REPCZ}/Lan.list'),
-        ],
-        'extra': [
-            'IP-CIDR,100.64.0.0/10,no-resolve',
-            'IP-CIDR6,fc00::/7,no-resolve',
-            'IP-CIDR6,fe80::/10,no-resolve',
+            ('meta_domain', f'{METACUBEX}/geosite/private.list'),
+            ('meta_ip', f'{METACUBEX}/geoip/private.list'),
         ],
         'force_no_resolve': True,
-    },
-    'AdBlock': {
-        'desc': '秋风去广告 + Repcz Reject + MetaCubeX ads + 防国内HTTPDNS + B站PCDN屏蔽',
+    }),
+    ('AdBlock', {
+        'desc': '秋风去广告 + MetaCubeX category-ads-all + 防国内HTTPDNS + B站PCDN屏蔽',
         'sources': [
             ('loon', AWAVENUE),
-            ('loon', f'{REPCZ}/Reject.list'),
             ('meta_domain', f'{METACUBEX}/geosite/category-ads-all.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/category-ads.list'),
         ],
         'extra': CUSTOM_ADBLOCK,
         'force_no_resolve': True,
-    },
-    'Prevent_DNS_Leaks': {
-        'desc': 'DNS 泄露检测与 IP 检测站优先走代理（防触发本地 GEOIP 解析）',
+    }),
+    ('AI', {
+        'desc': '海外 AI 服务（置于国内直连、Google、Microsoft 之前防抢匹配）',
         'sources': [
-            ('loon', f'{REPCZ}/Prevent_DNS_Leaks.list'),
-        ],
-        'extra': CUSTOM_PREVENT_DNS_LEAKS,
-    },
-    'DirectCN': {
-        'desc': '国内域名、AppleCN、游戏下载、群晖、Nvidia与个人直连',
-        'sources': [
-            ('loon', f'{REPCZ}/Direct.list'),
-            ('loon', f'{REPCZ}/AppleCN.list'),
-            ('loon', f'{REPCZ}/DownloadCDN_CN.list'),
-            ('loon', f'{REPCZ}/ChinaDomain.list'),
-            ('meta_domain', f'{METACUBEX}/geosite/category-games@cn.list'),
-            ('meta_domain', f'{METACUBEX}/geosite/synology.list'),
-            ('meta_domain', f'{METACUBEX}/geosite/nvidia@cn.list'),
-            ('meta_domain', f'{METACUBEX}/geosite/microsoft@cn.list'),
-        ],
-        'extra': CUSTOM_DIRECT_CN,
-    },
-    'AI': {
-        'desc': '海外 AI 服务（排在 Google / Microsoft 之前防抢匹配）',
-        'sources': [
-            ('loon', f'{REPCZ}/AI.list'),
-            ('loon', f'{REPCZ}/OpenAI.list'),
-            ('loon', f'{REPCZ}/Claude.list'),
-            ('loon', f'{REPCZ}/xAI.list'),
             ('meta_domain', f'{METACUBEX}/geosite/category-ai-!cn.list'),
         ],
         'extra': CUSTOM_AI,
-        'exclude_exact': {'DOMAIN,api.github.com'},
-    },
-    'YouTube': {
+        'force_no_resolve': True,
+    }),
+    ('DirectCN', {
+        'desc': '国内域名直连（geolocation-cn + 游戏国服CDN + 群晖 + Nvidia@CN + Apple@CN + Microsoft@CN）',
+        'sources': [
+            ('meta_domain', f'{METACUBEX}/geosite/geolocation-cn.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/category-games@cn.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/synology.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/nvidia@cn.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/apple@cn.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/microsoft@cn.list'),
+        ],
+        'extra': CUSTOM_DIRECT_CN,
+        'force_no_resolve': True,
+    }),
+    ('YouTube', {
         'desc': 'YouTube 视频平台',
         'sources': [
-            ('loon', f'{REPCZ}/YouTube.list'),
-        ],
-    },
-    'Google': {
-        'desc': 'Google 服务（含 Google 核心域名与 IP）',
-        'sources': [
-            ('loon', f'{REPCZ}/Google.list'),
-            ('meta_domain', f'{METACUBEX}/geosite/googlefcm.list'),
-        ],
-    },
-    'GitHub': {
-        'desc': 'GitHub 代码托管平台',
-        'sources': [
-            ('loon', f'{REPCZ}/Github.list'),
-            ('meta_domain', f'{METACUBEX}/geosite/github.list'),
-        ],
-    },
-    'Microsoft': {
-        'desc': 'Microsoft 与 OneDrive 服务',
-        'sources': [
-            ('loon', f'{REPCZ}/Microsoft.list'),
-            ('loon', f'{REPCZ}/OneDrive.list'),
-        ],
-    },
-    'Apple': {
-        'desc': 'Apple 海外代理与媒体服务（国内部分已在 DirectCN 直连）',
-        'sources': [
-            ('loon', f'{REPCZ}/AppleProxy.list'),
-            ('loon', f'{REPCZ}/AppleMedia.list'),
-            ('loon', f'{REPCZ}/Apple.list'),
-        ],
-    },
-    'Telegram': {
-        'desc': 'Telegram 通讯（含域名与官方 IP 段）',
-        'sources': [
-            ('loon', f'{REPCZ}/Telegram.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/youtube.list'),
         ],
         'force_no_resolve': True,
-    },
-    'TikTok': {
-        'desc': 'TikTok 短视频（独立分组避开香港节点锁区）',
+    }),
+    ('Google', {
+        'desc': 'Google 服务（核心域名 + 公共 DNS IP）',
         'sources': [
-            ('loon', f'{REPCZ}/TikTok.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/google.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/googlefcm.list'),
         ],
-    },
-    'Social': {
-        'desc': '海外社媒（Twitter/X、Facebook、Instagram、Reddit、Line）',
+        'extra': [
+            'IP-CIDR,8.8.8.8/32,no-resolve',
+            'IP-CIDR,8.8.4.4/32,no-resolve',
+        ],
+        'strip_earlier_duplicates': True,
+        'force_no_resolve': True,
+    }),
+    ('GitHub', {
+        'desc': 'GitHub 代码托管平台（置于 Microsoft 之前防被吞）',
         'sources': [
-            ('loon', f'{REPCZ}/Twitter.list'),
-            ('loon', f'{REPCZ}/Facebook.list'),
-            ('loon', f'{REPCZ}/Instagram.list'),
-            ('loon', f'{REPCZ}/Reddit.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/github.list'),
+        ],
+        'force_no_resolve': True,
+    }),
+    ('Game', {
+        'desc': '海外游戏平台（Steam、Epic、Nintendo、Xbox、Blizzard、EA；置于 Microsoft 前防 Xbox/Bethesda/Steam云存档被吞）',
+        'sources': [
+            ('meta_domain', f'{METACUBEX}/geosite/steam.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/epicgames.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/nintendo.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/xbox.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/blizzard.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/ea.list'),
+        ],
+        'strip_earlier_duplicates': True,
+        'force_no_resolve': True,
+    }),
+    ('Microsoft', {
+        'desc': 'Microsoft 海外服务（国内部分已在 DirectCN 直连）',
+        'sources': [
+            ('meta_domain', f'{METACUBEX}/geosite/microsoft.list'),
+        ],
+        'strip_earlier_duplicates': True,
+        'force_no_resolve': True,
+    }),
+    ('Apple', {
+        'desc': 'Apple 全球域名（apple@cn 已在 DirectCN 直连，此组在 iOS 默认直连并支持一键切代理）',
+        'sources': [
+            ('meta_domain', f'{METACUBEX}/geosite/apple.list'),
+        ],
+        'strip_earlier_duplicates': True,
+        'force_no_resolve': True,
+    }),
+    ('Telegram', {
+        'desc': 'Telegram 通讯（域名 + 官方 IP 段 no-resolve）',
+        'sources': [
+            ('meta_domain', f'{METACUBEX}/geosite/telegram.list'),
+            ('meta_ip', f'{METACUBEX}/geoip/telegram.list'),
+        ],
+        'force_no_resolve': True,
+    }),
+    ('TikTok', {
+        'desc': 'TikTok 海外短视频（独立分组避开香港锁区）',
+        'sources': [
+            ('meta_domain', f'{METACUBEX}/geosite/tiktok.list'),
+        ],
+        'force_no_resolve': True,
+    }),
+    ('Social', {
+        'desc': '海外社媒（Twitter/X、Meta/Facebook、Instagram、Reddit、Line）',
+        'sources': [
+            ('meta_domain', f'{METACUBEX}/geosite/twitter.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/meta.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/instagram.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/reddit.list'),
             ('meta_domain', f'{METACUBEX}/geosite/line.list'),
+            ('meta_ip', f'{METACUBEX}/geoip/twitter.list'),
+            ('meta_ip', f'{METACUBEX}/geoip/facebook.list'),
         ],
-    },
-    'Streaming': {
-        'desc': '国际流媒体（Netflix、Disney+、HBO、PrimeVideo、Bahamut）',
+        'force_no_resolve': True,
+    }),
+    ('Spotify', {
+        'desc': 'Spotify 音乐平台（置于通用流媒体之前避免被吞）',
         'sources': [
-            ('loon', f'{REPCZ}/Netflix.list'),
-            ('loon', f'{REPCZ}/Disney.list'),
-            ('loon', f'{REPCZ}/HBO.list'),
-            ('loon', f'{REPCZ}/PrimeVideo.list'),
-            ('loon', f'{REPCZ}/Bahamut.list'),
-            ('loon', f'{REPCZ}/ProxyMedia.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/spotify.list'),
         ],
-    },
-    'Game': {
-        'desc': '海外游戏平台（Steam、Epic、Nintendo、Xbox、EA、Blizzard）',
-        'sources': [
-            ('loon', f'{REPCZ}/Steam.list'),
-            ('loon', f'{REPCZ}/Epic.list'),
-            ('loon', f'{REPCZ}/Nintendo.list'),
-            ('loon', f'{REPCZ}/Xbox.list'),
-            ('loon', f'{REPCZ}/EA.list'),
-            ('loon', f'{REPCZ}/Blizzard.list'),
-            ('loon', f'{REPCZ}/Game.list'),
-        ],
-    },
-    'Emby': {
+        'force_no_resolve': True,
+    }),
+    ('Emby', {
         'desc': 'Emby 与 PikPak 影音网盘',
         'sources': [
-            ('loon', f'{REPCZ}/Emby.list'),
             ('meta_domain', f'{METACUBEX}/geosite/category-emby.list'),
             ('meta_domain', f'{METACUBEX}/geosite/pikpak.list'),
         ],
         'extra': CUSTOM_EMBY,
-    },
-    'Spotify': {
-        'desc': 'Spotify 音乐平台',
+        'force_no_resolve': True,
+    }),
+    ('Streaming', {
+        'desc': '国际流媒体（Netflix、Disney+、HBO、PrimeVideo、Bahamut）',
         'sources': [
-            ('loon', f'{REPCZ}/Spotify.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/netflix.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/disney.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/hbo.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/primevideo.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/bahamut.list'),
+            ('meta_ip', f'{METACUBEX}/geoip/netflix.list'),
         ],
-    },
-    'Global': {
-        'desc': '海外常见代理域名（含 Crypto、PayPal、Patreon、EHentai、GFW，在 GEOIP 前命中防本地查海外 DNS）',
+        'strip_earlier_duplicates': True,
+        'force_no_resolve': True,
+    }),
+    ('Global', {
+        'desc': '海外通用代理域名（geolocation-!cn + Crypto + PayPal + Patreon + EHentai，先于 GEOIP 命中）',
         'sources': [
-            ('loon', f'{REPCZ}/Proxy.list'),
-            ('loon', f'{REPCZ}/ProxyGFW.list'),
-            ('loon', f'{REPCZ}/Crypto.list'),
-            ('loon', f'{REPCZ}/PayPal.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/geolocation-!cn.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/category-cryptocurrency.list'),
+            ('meta_domain', f'{METACUBEX}/geosite/paypal.list'),
             ('meta_domain', f'{METACUBEX}/geosite/patreon.list'),
             ('meta_domain', f'{METACUBEX}/geosite/ehentai.list'),
         ],
-    },
-    'ChinaIP': {
-        'desc': '国内 IP 与 ASN 兜底直连',
-        'sources': [
-            ('loon', f'{REPCZ}/FILTER_REGION.list'),
-            ('loon', f'{REPCZ}/ChinaASN.list'),
-        ],
-    },
-}
+        'strip_earlier_duplicates': True,
+        'force_no_resolve': True,
+    }),
+    ('ChinaIP', {
+        'desc': '国内 IP 归属地兜底直连（调用 Loon 内置高速二进制 MMDB，唯一允许触发解析的国内兜底项）',
+        'sources': [],
+        'extra': ['GEOIP,CN'],
+        'force_no_resolve': False,
+    }),
+])
 
 LOON_ALLOWED_TYPES = {
     'DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD',
@@ -263,12 +264,11 @@ LOON_ALLOWED_TYPES = {
 }
 
 DOMAIN_RE = re.compile(r'^[A-Za-z0-9](?:[A-Za-z0-9\-_]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9\-_]*[A-Za-z0-9])?)*$')
-
 CTX = ssl.create_default_context()
 
 
 def fetch_text(url: str) -> str:
-    req = Request(url, headers={'User-Agent': 'loon-config-sync/1.0'})
+    req = Request(url, headers={'User-Agent': 'loon-config-sync/2.0'})
     with urlopen(req, timeout=25, context=CTX) as resp:
         if resp.status != 200:
             raise RuntimeError(f'HTTP {resp.status} for {url}')
@@ -279,7 +279,6 @@ def normalize_loon_line(raw: str, force_no_resolve: bool = False):
     line = raw.strip()
     if not line or line.startswith(('#', ';', '//')):
         return None
-    # Strip inline comments unless URL-REGEX
     if not line.upper().startswith('URL-REGEX,'):
         for marker in (' #', ' //', '\t#'):
             if marker in line:
@@ -287,15 +286,13 @@ def normalize_loon_line(raw: str, force_no_resolve: bool = False):
 
     parts = [p.strip() for p in line.split(',')]
     rtype = parts[0].upper()
-    if rtype not in LOON_ALLOWED_TYPES:
-        return None
-    if len(parts) < 2 or not parts[1]:
+    if rtype not in LOON_ALLOWED_TYPES or len(parts) < 2 or not parts[1]:
         return None
 
     val = parts[1]
     if rtype in ('DOMAIN', 'DOMAIN-SUFFIX'):
         val = val.lower().lstrip('.')
-        if '*' in val or not val:
+        if '*' in val or not DOMAIN_RE.match(val):
             return None
         return f'{rtype},{val}'
 
@@ -316,10 +313,9 @@ def normalize_loon_line(raw: str, force_no_resolve: bool = False):
         return f'IP-ASN,{val},no-resolve' if has_nr else f'IP-ASN,{val}'
 
     if rtype == 'GEOIP':
-        has_nr = any(p.lower() == 'no-resolve' for p in parts[2:])
+        has_nr = force_no_resolve or any(p.lower() == 'no-resolve' for p in parts[2:])
         return f'GEOIP,{val.upper()},no-resolve' if has_nr else f'GEOIP,{val.upper()}'
 
-    # USER-AGENT / URL-REGEX
     return f'{rtype},{",".join(parts[1:])}'
 
 
@@ -327,40 +323,55 @@ def normalize_meta_domain_line(raw: str):
     line = raw.strip()
     if not line or line.startswith(('#', ';', '//')):
         return None
-    if line.startswith('+.'):
-        dom = line[2:].strip().lower()
-        if '*' not in dom and DOMAIN_RE.match(dom):
-            return f'DOMAIN-SUFFIX,{dom}'
-        return None
-    if line.startswith('.'):
-        dom = line[1:].strip().lower()
-        if '*' not in dom and DOMAIN_RE.match(dom):
-            return f'DOMAIN-SUFFIX,{dom}'
-        return None
-    if line.startswith('*.'):
-        dom = line[2:].strip().lower()
-        if '*' not in dom and DOMAIN_RE.match(dom):
-            return f'DOMAIN-SUFFIX,{dom}'
-        return None
+    for prefix in ('+.', '*.', '.'):
+        if line.startswith(prefix):
+            dom = line[len(prefix):].strip().lower()
+            return f'DOMAIN-SUFFIX,{dom}' if ('*' not in dom and DOMAIN_RE.match(dom)) else None
     if '*' in line:
         return None
     dom = line.lower()
-    if DOMAIN_RE.match(dom):
-        return f'DOMAIN,{dom}'
-    return None
+    return f'DOMAIN,{dom}' if DOMAIN_RE.match(dom) else None
 
 
-def dedupe_and_sort(rules):
-    # If DOMAIN-SUFFIX,example.com exists, drop redundant DOMAIN,example.com
+def normalize_meta_ip_line(raw: str, force_no_resolve: bool = True):
+    line = raw.strip()
+    if not line or line.startswith(('#', ';', '//')):
+        return None
+    try:
+        net = ipaddress.ip_network(line, strict=False)
+        norm_type = 'IP-CIDR6' if net.version == 6 else 'IP-CIDR'
+        return f'{norm_type},{net.compressed},no-resolve' if force_no_resolve else f'{norm_type},{net.compressed}'
+    except ValueError:
+        return None
+
+
+def dedupe_and_sort(rules, covered_suffixes=None, covered_exact=None):
     suffixes = {r.split(',', 1)[1] for r in rules if r.startswith('DOMAIN-SUFFIX,')}
+    if covered_suffixes:
+        all_cov_suf = suffixes | covered_suffixes
+    else:
+        all_cov_suf = suffixes
+
     cleaned = []
     seen = set()
     for r in rules:
         if r in seen:
             continue
+        if covered_exact and r in covered_exact:
+            continue
         if r.startswith('DOMAIN,'):
             dom = r.split(',', 1)[1]
-            if dom in suffixes:
+            # Drop DOMAIN,foo.bar.com if foo.bar.com or bar.com is already covered by DOMAIN-SUFFIX
+            parts = dom.split('.')
+            if any('.'.join(parts[i:]) in all_cov_suf for i in range(len(parts))):
+                continue
+        elif r.startswith('DOMAIN-SUFFIX,'):
+            dom = r.split(',', 1)[1]
+            parts = dom.split('.')
+            # Drop DOMAIN-SUFFIX,sub.bar.com if parent bar.com is already in suffixes (or covered_suffixes)
+            if any('.'.join(parts[i:]) in suffixes for i in range(1, len(parts))):
+                continue
+            if covered_suffixes and any('.'.join(parts[i:]) in covered_suffixes for i in range(len(parts))):
                 continue
         seen.add(r)
         cleaned.append(r)
@@ -383,37 +394,61 @@ def dedupe_and_sort(rules):
 def main():
     RULES_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Collect unique URLs to fetch concurrently
+    # Remove obsolete files not in TARGETS (e.g. Prevent_DNS_Leaks.list)
+    valid_filenames = {f'{name}.list' for name in TARGETS}
+    for existing in RULES_DIR.glob('*.list'):
+        if existing.name not in valid_filenames:
+            print(f'  [CLEAN] Removing obsolete rule file: {existing.name}')
+            existing.unlink()
+
     all_urls = {url for cfg in TARGETS.values() for _, url in cfg['sources']}
     fetched = {}
     print(f'Fetching {len(all_urls)} upstream rule files...')
-    with ThreadPoolExecutor(max_workers=10) as ex:
+    with ThreadPoolExecutor(max_workers=12) as ex:
         fut_map = {ex.submit(fetch_text, u): u for u in sorted(all_urls)}
         for fut in as_completed(fut_map):
             u = fut_map[fut]
             fetched[u] = fut.result()
 
+    earlier_suffixes = set()
+    earlier_exact = set()
     total_rules = 0
+
     for name, cfg in TARGETS.items():
-        force_nr = cfg.get('force_no_resolve', False)
-        exclude_exact = cfg.get('exclude_exact', set())
+        force_nr = cfg.get('force_no_resolve', True)
         items = []
 
         for kind, url in cfg['sources']:
             text = fetched[url]
             for raw in text.splitlines():
-                norm = normalize_loon_line(raw, force_nr) if kind == 'loon' else normalize_meta_domain_line(raw)
-                if norm and norm not in exclude_exact:
+                if kind == 'loon':
+                    norm = normalize_loon_line(raw, force_nr)
+                elif kind == 'meta_domain':
+                    norm = normalize_meta_domain_line(raw)
+                elif kind == 'meta_ip':
+                    norm = normalize_meta_ip_line(raw, force_nr)
+                else:
+                    raise ValueError(f'Unknown source kind: {kind}')
+                if norm:
                     items.append(norm)
 
         for raw in cfg.get('extra', []):
             norm = normalize_loon_line(raw, force_nr)
-            if norm and norm not in exclude_exact:
+            if norm:
                 items.append(norm)
 
-        final_rules = dedupe_and_sort(items)
+        if cfg.get('strip_earlier_duplicates'):
+            final_rules = dedupe_and_sort(items, covered_suffixes=earlier_suffixes, covered_exact=earlier_exact)
+        else:
+            final_rules = dedupe_and_sort(items)
+
         if not final_rules:
             raise RuntimeError(f'Rule set {name} produced 0 rules!')
+
+        for r in final_rules:
+            earlier_exact.add(r)
+            if r.startswith('DOMAIN-SUFFIX,'):
+                earlier_suffixes.add(r.split(',', 1)[1])
 
         out_path = RULES_DIR / f'{name}.list'
         header = [
