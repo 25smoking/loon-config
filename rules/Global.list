@@ -1,6 +1,6 @@
 # Rule Set: Global
 # Description: 海外通用代理域名（geolocation-!cn + Crypto + PayPal + Patreon + EHentai，先于 GEOIP 命中）
-# Total Rules: 22440
+# Total Rules: 22441
 
 DOMAIN,1password.drift.click
 DOMAIN,adobeereg.com
@@ -12721,6 +12721,7 @@ DOMAIN-SUFFIX,mobileporngames.com
 DOMAIN-SUFFIX,mobilepornmovies.com
 DOMAIN-SUFFIX,mobilevrxxx.com
 DOMAIN-SUFFIX,mobileways.de
+DOMAIN-SUFFIX,mobilism.org
 DOMAIN-SUFFIX,mobimon.com.tw
 DOMAIN-SUFFIX,mobmyanmar.com
 DOMAIN-SUFFIX,moby.to
