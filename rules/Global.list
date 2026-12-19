@@ -1,6 +1,6 @@
 # Rule Set: Global
 # Description: 海外通用代理域名（geolocation-!cn + Crypto + PayPal + Patreon + EHentai，先于 GEOIP 命中）
-# Total Rules: 22441
+# Total Rules: 22442
 
 DOMAIN,1password.drift.click
 DOMAIN,adobeereg.com
@@ -10379,6 +10379,7 @@ DOMAIN-SUFFIX,itisatrap.org
 DOMAIN-SUFFIX,itmedia.co.jp
 DOMAIN-SUFFIX,itnel.com
 DOMAIN-SUFFIX,itripto.com
+DOMAIN-SUFFIX,itsacg.com
 DOMAIN-SUFFIX,itsbetterwhenyouwinit.com
 DOMAIN-SUFFIX,itsfuck.com
 DOMAIN-SUFFIX,itshidden.com
