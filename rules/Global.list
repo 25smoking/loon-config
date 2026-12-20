@@ -1,6 +1,6 @@
 # Rule Set: Global
 # Description: 海外通用代理域名（geolocation-!cn + Crypto + PayPal + Patreon + EHentai，先于 GEOIP 命中）
-# Total Rules: 22442
+# Total Rules: 22447
 
 DOMAIN,1password.drift.click
 DOMAIN,adobeereg.com
@@ -8397,6 +8397,8 @@ DOMAIN-SUFFIX,gopetition.com
 DOMAIN-SUFFIX,gopivotal.com
 DOMAIN-SUFFIX,gopivotal.net
 DOMAIN-SUFFIX,goporngate.com
+DOMAIN-SUFFIX,goq.co.jp
+DOMAIN-SUFFIX,goqsystem.com
 DOMAIN-SUFFIX,goragay.com
 DOMAIN-SUFFIX,gordonmoore.com
 DOMAIN-SUFFIX,goreforum.com
@@ -17102,6 +17104,7 @@ DOMAIN-SUFFIX,sgspt.buzz
 DOMAIN-SUFFIX,sh-xuxingda.com
 DOMAIN-SUFFIX,sh83.xyz
 DOMAIN-SUFFIX,shadbase.com
+DOMAIN-SUFFIX,shadcn.com
 DOMAIN-SUFFIX,shadeyouvpn.com
 DOMAIN-SUFFIX,shadowlaunch.com
 DOMAIN-SUFFIX,shadowslaves.com
@@ -18130,8 +18133,6 @@ DOMAIN-SUFFIX,sundanceignite2016.com
 DOMAIN-SUFFIX,sundayguardianlive.com
 DOMAIN-SUFFIX,sundayready.com
 DOMAIN-SUFFIX,sunmedia.ca
-DOMAIN-SUFFIX,suno.ai
-DOMAIN-SUFFIX,suno.com
 DOMAIN-SUFFIX,sunporno.com
 DOMAIN-SUFFIX,supadou.blogism.jp
 DOMAIN-SUFFIX,supanimegames.com
@@ -19238,6 +19239,7 @@ DOMAIN-SUFFIX,turbobit.net
 DOMAIN-SUFFIX,turbogvideos.com
 DOMAIN-SUFFIX,turbohide.com
 DOMAIN-SUFFIX,turbopages.org
+DOMAIN-SUFFIX,turborepo.dev
 DOMAIN-SUFFIX,turborepo.org
 DOMAIN-SUFFIX,turbotax.com
 DOMAIN-SUFFIX,turkeyblocks.org
@@ -19656,6 +19658,7 @@ DOMAIN-SUFFIX,v-av.com
 DOMAIN-SUFFIX,v.gd
 DOMAIN-SUFFIX,v.ps
 DOMAIN-SUFFIX,v.recipes
+DOMAIN-SUFFIX,v0.com
 DOMAIN-SUFFIX,v2.help
 DOMAIN-SUFFIX,v2.hysteria.network
 DOMAIN-SUFFIX,v2ex.co
@@ -19824,7 +19827,9 @@ DOMAIN-SUFFIX,veporn.com
 DOMAIN-SUFFIX,vepornhd.club
 DOMAIN-SUFFIX,veporno.net
 DOMAIN-SUFFIX,vercel-dns.com
+DOMAIN-SUFFIX,vercel-insights.com
 DOMAIN-SUFFIX,vercel-status.com
+DOMAIN-SUFFIX,vercel-storage.com
 DOMAIN-SUFFIX,vercel.app
 DOMAIN-SUFFIX,vercel.blog
 DOMAIN-SUFFIX,vercel.com

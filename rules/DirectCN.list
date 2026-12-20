@@ -1,6 +1,6 @@
 # Rule Set: DirectCN
 # Description: 国内域名直连（MetaCubeX geolocation-cn + Sukka domestic 核心国内大厂库[自动剔除海外冲突] + 游戏国服CDN + 群晖 + Nvidia@CN + Apple@CN + Microsoft@CN）
-# Total Rules: 5067
+# Total Rules: 5069
 
 DOMAIN,a1.mzstatic.com
 DOMAIN,a2.mzstatic.com
@@ -1907,6 +1907,8 @@ DOMAIN-SUFFIX,finclip.com
 DOMAIN-SUFFIX,findlawimg.com
 DOMAIN-SUFFIX,fixdown.com
 DOMAIN-SUFFIX,fjsen.com
+DOMAIN-SUFFIX,flashcat.cloud
+DOMAIN-SUFFIX,flashduty.com
 DOMAIN-SUFFIX,fliggy.com
 DOMAIN-SUFFIX,flxdns.com
 DOMAIN-SUFFIX,flycua.com
