@@ -1,0 +1,9 @@
+# QX 纯 IP 内网/回环直连：必须放在 FallbackProxy.list 之后
+# 纯 IP 连接不会命中 host-keyword, .，因此仍可直连内网；域名在上一条已走代理，绝不触发本地 DNS
+
+ip-cidr, 10.0.0.0/8, direct
+ip-cidr, 127.0.0.0/8, direct
+ip-cidr, 172.16.0.0/12, direct
+ip-cidr, 192.168.0.0/16, direct
+ip-cidr, 224.0.0.0/24, direct
+ip-cidr, 182.254.116.0/24, direct

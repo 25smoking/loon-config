@@ -1,0 +1,42 @@
+# QX 纯域名/UA 规则集（自动剥离 IP/ASN/GEOIP，防触发本地中国 DNS 查询）
+# 来源：https://ddgksf2013.top/filter/Spotify.list
+# 保留：38 条 | 剥离 IP/ASN/GEOIP：1 条
+
+host, adeventtracker.spotify.com, Spotify
+host, adstudio-assets.scdn.co, Spotify
+host, audio-ak-spotify-com.akamaized.net, Spotify
+host, audio4-ak-spotify-com.akamaized.net, Spotify
+host, bloodhound.spotify.com, Spotify
+host, cdn-spotify-experiments.conductrics.com, Spotify
+host, heads-ak-spotify-com.akamaized.net, Spotify
+host, heads4-ak-spotify-com.akamaized.net, Spotify
+host, spotify.map.fastly.net, Spotify
+host, spotify.map.fastlylb.net, Spotify
+host-suffix, audio-ak-spotify-com.akamaized.net, Spotify
+host-suffix, byspotify.com, Spotify
+host-suffix, heads4-ak-spotify-com.akamaized.net, Spotify
+host-suffix, lifeatspotify.com, Spotify
+host-suffix, pscdn.co, Spotify
+host-suffix, scdn.co, Spotify
+host-suffix, spoti.fi, Spotify
+host-suffix, spotify-com.akamaized.net, Spotify
+host-suffix, spotify-everywhere.com, Spotify
+host-suffix, spotify.app.link, Spotify
+host-suffix, spotify.com, Spotify
+host-suffix, spotify.com.edgesuite.net, Spotify
+host-suffix, spotify.design, Spotify
+host-suffix, spotify.link, Spotify
+host-suffix, spotifycdn.com, Spotify
+host-suffix, spotifycdn.net, Spotify
+host-suffix, spotifycharts.com, Spotify
+host-suffix, spotifycodes.com, Spotify
+host-suffix, spotifyforbrands.com, Spotify
+host-suffix, spotifyforvendors.com, Spotify
+host-suffix, spotifyjobs.com, Spotify
+host-suffix, spotilocal.com, Spotify
+host-suffix, tospotify.com, Spotify
+host-keyword, -spotify-, Spotify
+host-keyword, -spotify-com, Spotify
+host-keyword, spotify, Spotify
+host-keyword, spotify.com, Spotify
+user-agent, Spotify*, Spotify
