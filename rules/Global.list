@@ -1,6 +1,6 @@
 # Rule Set: Global
 # Description: 海外通用代理域名（geolocation-!cn + Crypto + PayPal + Patreon + EHentai，先于 GEOIP 命中）
-# Total Rules: 22447
+# Total Rules: 22476
 
 DOMAIN,1password.drift.click
 DOMAIN,adobeereg.com
@@ -1868,6 +1868,7 @@ DOMAIN-SUFFIX,arabysexy.com
 DOMAIN-SUFFIX,arabysexy.mobi
 DOMAIN-SUFFIX,aranzadi.es
 DOMAIN-SUFFIX,arcadewank.com
+DOMAIN-SUFFIX,arcane.com
 DOMAIN-SUFFIX,arcgis.com
 DOMAIN-SUFFIX,arcgisonline.com
 DOMAIN-SUFFIX,architectural-cadcam.com
@@ -2475,6 +2476,7 @@ DOMAIN-SUFFIX,band.us
 DOMAIN-SUFFIX,bandag.cc
 DOMAIN-SUFFIX,bandag.com
 DOMAIN-SUFFIX,bandcamp.com
+DOMAIN-SUFFIX,bandletale.com
 DOMAIN-SUFFIX,bandwagonhost.com
 DOMAIN-SUFFIX,bang-dream.com
 DOMAIN-SUFFIX,bang-movies.com
@@ -2607,7 +2609,9 @@ DOMAIN-SUFFIX,bdsmtubexxx.com
 DOMAIN-SUFFIX,bdsmtv.cc
 DOMAIN-SUFFIX,bearteach.com
 DOMAIN-SUFFIX,beascoremodel.com
+DOMAIN-SUFFIX,beastgames.com
 DOMAIN-SUFFIX,beastiegals.com
+DOMAIN-SUFFIX,beastphilanthropy.org
 DOMAIN-SUFFIX,beastysexlinks.com
 DOMAIN-SUFFIX,beastythumbs.com
 DOMAIN-SUFFIX,beautifulandbusty.com
@@ -4836,6 +4840,7 @@ DOMAIN-SUFFIX,comparitech.com
 DOMAIN-SUFFIX,compass-system.com
 DOMAIN-SUFFIX,compass-systems.com
 DOMAIN-SUFFIX,compass.is
+DOMAIN-SUFFIX,competetft.com
 DOMAIN-SUFFIX,compileheart.com
 DOMAIN-SUFFIX,compose-spec.io
 DOMAIN-SUFFIX,compresspdf.new
@@ -6449,6 +6454,7 @@ DOMAIN-SUFFIX,emblstatic.net
 DOMAIN-SUFFIX,embs.org
 DOMAIN-SUFFIX,emc.com
 DOMAIN-SUFFIX,emcs.org
+DOMAIN-SUFFIX,emea-competitiveops.com
 DOMAIN-SUFFIX,emerald.com
 DOMAIN-SUFFIX,emergingsolutions.com
 DOMAIN-SUFFIX,emojipedia.org
@@ -7035,6 +7041,7 @@ DOMAIN-SUFFIX,fcww0.com
 DOMAIN-SUFFIX,fdiintelligence.com
 DOMAIN-SUFFIX,fdroid.org
 DOMAIN-SUFFIX,feanonlinear.com
+DOMAIN-SUFFIX,feastables.com
 DOMAIN-SUFFIX,featurecam.com
 DOMAIN-SUFFIX,fedoraforum.org
 DOMAIN-SUFFIX,fedorainfracloud.org
@@ -8941,6 +8948,7 @@ DOMAIN-SUFFIX,hexatronik.com
 DOMAIN-SUFFIX,hexdocs.pm
 DOMAIN-SUFFIX,hexieshe.com
 DOMAIN-SUFFIX,hexieshe.xyz
+DOMAIN-SUFFIX,hextechmayhem.com
 DOMAIN-SUFFIX,hexxeh.net
 DOMAIN-SUFFIX,heydoga.com
 DOMAIN-SUFFIX,heydouga.com
@@ -11692,6 +11700,7 @@ DOMAIN-SUFFIX,luckymobile.ca
 DOMAIN-SUFFIX,luckysrv.de
 DOMAIN-SUFFIX,ludepress.com
 DOMAIN-SUFFIX,lululu.one
+DOMAIN-SUFFIX,lunchly.com
 DOMAIN-SUFFIX,lunchwithpype.com
 DOMAIN-SUFFIX,luoli.info
 DOMAIN-SUFFIX,luotihg-tv.buzz
@@ -12943,6 +12952,9 @@ DOMAIN-SUFFIX,mr-tireman.jp
 DOMAIN-SUFFIX,mradx.net
 DOMAIN-SUFFIX,mray.club
 DOMAIN-SUFFIX,mrbdsm.com
+DOMAIN-SUFFIX,mrbeast.store
+DOMAIN-SUFFIX,mrbeastburger.com
+DOMAIN-SUFFIX,mrbeastjobs.com
 DOMAIN-SUFFIX,mrchewsasianbeaver.com
 DOMAIN-SUFFIX,mrcong.com
 DOMAIN-SUFFIX,mrdeepfakes.com
@@ -15089,6 +15101,8 @@ DOMAIN-SUFFIX,playpcesor.com
 DOMAIN-SUFFIX,playporngame.com
 DOMAIN-SUFFIX,playporngames.com
 DOMAIN-SUFFIX,playpornogames.com
+DOMAIN-SUFFIX,playriftbound.com
+DOMAIN-SUFFIX,playruneterra.com
 DOMAIN-SUFFIX,playsexgames.xxx
 DOMAIN-SUFFIX,playsexygame.com
 DOMAIN-SUFFIX,playshow.io
@@ -16058,6 +16072,7 @@ DOMAIN-SUFFIX,rcinet.ca
 DOMAIN-SUFFIX,rcl07.xyz
 DOMAIN-SUFFIX,rclon.com
 DOMAIN-SUFFIX,rd.com
+DOMAIN-SUFFIX,rdatasrv.net
 DOMAIN-SUFFIX,rdb.ru
 DOMAIN-SUFFIX,rdrom.ru
 DOMAIN-SUFFIX,rds-yes.buzz
@@ -16264,6 +16279,7 @@ DOMAIN-SUFFIX,rfa.org
 DOMAIN-SUFFIX,rferl.org
 DOMAIN-SUFFIX,rfi.fr
 DOMAIN-SUFFIX,rfi.my
+DOMAIN-SUFFIX,rgmerch.io
 DOMAIN-SUFFIX,rgpub.io
 DOMAIN-SUFFIX,rhodeislandbmw.com
 DOMAIN-SUFFIX,rhyw.me
@@ -16275,19 +16291,25 @@ DOMAIN-SUFFIX,riku.me
 DOMAIN-SUFFIX,rimg.com.tw
 DOMAIN-SUFFIX,rinvdh7.xyz
 DOMAIN-SUFFIX,riot-games.com
+DOMAIN-SUFFIX,riot-store.co.kr
 DOMAIN-SUFFIX,riot.com
 DOMAIN-SUFFIX,riot.im
 DOMAIN-SUFFIX,riot.net
+DOMAIN-SUFFIX,riotcdn.com
 DOMAIN-SUFFIX,riotcdn.net
+DOMAIN-SUFFIX,riotesports.com
+DOMAIN-SUFFIX,riotesportsdata.com
 DOMAIN-SUFFIX,riotforgegames.com
 DOMAIN-SUFFIX,riotgames.co.kr
 DOMAIN-SUFFIX,riotgames.com
 DOMAIN-SUFFIX,riotgames.info
+DOMAIN-SUFFIX,riotgames.io
 DOMAIN-SUFFIX,riotgames.jp
 DOMAIN-SUFFIX,riotgames.net
 DOMAIN-SUFFIX,riotgames.tv
 DOMAIN-SUFFIX,riotpin.com
 DOMAIN-SUFFIX,riotpoints.com
+DOMAIN-SUFFIX,riotsports.com
 DOMAIN-SUFFIX,ripple.com
 DOMAIN-SUFFIX,riseup.net
 DOMAIN-SUFFIX,risextube.com
@@ -17590,6 +17612,7 @@ DOMAIN-SUFFIX,somee.com
 DOMAIN-SUFFIX,sonematic.net
 DOMAIN-SUFFIX,sonemic.com
 DOMAIN-SUFFIX,songjianjun.com
+DOMAIN-SUFFIX,songofnunu.com
 DOMAIN-SUFFIX,sonorousporn.com
 DOMAIN-SUFFIX,sony
 DOMAIN-SUFFIX,sony-africa.com
@@ -18407,6 +18430,7 @@ DOMAIN-SUFFIX,tdev.by
 DOMAIN-SUFFIX,teacherfucksteens.com
 DOMAIN-SUFFIX,teachmyass.com
 DOMAIN-SUFFIX,teachparentstech.org
+DOMAIN-SUFFIX,teamfighttactics.com
 DOMAIN-SUFFIX,teamskeet.com
 DOMAIN-SUFFIX,teamspeak-services.com
 DOMAIN-SUFFIX,teamspeak.com
@@ -18488,6 +18512,7 @@ DOMAIN-SUFFIX,telesec.de
 DOMAIN-SUFFIX,telesell.com
 DOMAIN-SUFFIX,telex.cc
 DOMAIN-SUFFIX,tellme.pw
+DOMAIN-SUFFIX,tellstones.com
 DOMAIN-SUFFIX,temetube.xyz
 DOMAIN-SUFFIX,temp-mail.org
 DOMAIN-SUFFIX,templatemonster.com
@@ -18625,11 +18650,13 @@ DOMAIN-SUFFIX,thekarups.com
 DOMAIN-SUFFIX,thelancet.com
 DOMAIN-SUFFIX,theleakbay.com
 DOMAIN-SUFFIX,thelittleslush.com
+DOMAIN-SUFFIX,themageseeker.com
 DOMAIN-SUFFIX,theman.in
 DOMAIN-SUFFIX,themathsfactor.com
 DOMAIN-SUFFIX,themercury.com.au
 DOMAIN-SUFFIX,themessengeradelaide.com.au
 DOMAIN-SUFFIX,themilfmovies.com
+DOMAIN-SUFFIX,themostdangerousgames.com
 DOMAIN-SUFFIX,themoviedb.org
 DOMAIN-SUFFIX,thenationalpulse.com
 DOMAIN-SUFFIX,thenewgirlspooping.com
@@ -19679,6 +19706,7 @@ DOMAIN-SUFFIX,vagrantcloud.com
 DOMAIN-SUFFIX,vagrantup.com
 DOMAIN-SUFFIX,valeursactuelles.com
 DOMAIN-SUFFIX,valor.com.br
+DOMAIN-SUFFIX,valorantesports.com
 DOMAIN-SUFFIX,valoreconomico.com.br
 DOMAIN-SUFFIX,valorinveste.com
 DOMAIN-SUFFIX,valorinveste.com.br
@@ -20985,6 +21013,7 @@ DOMAIN-SUFFIX,wildeberies.ru
 DOMAIN-SUFFIX,wildeberris.ru
 DOMAIN-SUFFIX,wildfanny.com
 DOMAIN-SUFFIX,wildfreevideos.com
+DOMAIN-SUFFIX,wildriftesports.com
 DOMAIN-SUFFIX,wildxxxhardcore.com
 DOMAIN-SUFFIX,wiley.com
 DOMAIN-SUFFIX,wiliberes.ru

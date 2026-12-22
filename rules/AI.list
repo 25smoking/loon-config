@@ -1,6 +1,6 @@
 # Rule Set: AI
 # Description: 海外 AI 服务（置于国内直连、Google、Microsoft 之前防抢匹配）
-# Total Rules: 252
+# Total Rules: 253
 
 DOMAIN,ai.google.dev
 DOMAIN,aicode.clients.google.com
@@ -166,6 +166,7 @@ DOMAIN-SUFFIX,jules.google
 DOMAIN-SUFFIX,jules.google.com
 DOMAIN-SUFFIX,kimi.ai
 DOMAIN-SUFFIX,kiro.dev
+DOMAIN-SUFFIX,kling.ai
 DOMAIN-SUFFIX,labs.google
 DOMAIN-SUFFIX,labs.google.com
 DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
