@@ -17,7 +17,7 @@ ipv6-vif = off
 # 省电单路纯 IP 加密 DoH3（阿里 223.5.5.5，实测唯一真 H3，减少 2/3 DNS 并发；海外域名 100% 走节点远端解析）
 doh3-server = h3://223.5.5.5/dns-query
 # 如需多路冗余可取消下行注释（腾讯 DoH + 360 联通 DoH）
-;doh-server = https://1.12.12.12/dns-query, https://123.125.81.6/dns-query
+# doh-server = https://1.12.12.12/dns-query, https://123.125.81.6/dns-query
 
 # 劫持所有硬编码 UDP 53 明文查询并返回 Fake-IP，封死 App 绕过系统 DNS 的旁路泄露
 hijack-dns = *:53
@@ -185,14 +185,14 @@ https://kelee.one/Tool/Loon/Lpx/QuickSearch.lpx, enabled=true
 # ==================== 2. Apple 原生增强（Loon 独家云端无脚本透明转发：零本地 JS / 零红叉报错 / 最省电） ====================
 https://raw.githubusercontent.com/NSRingo/WeatherKit/main/modules/iRingo.WeatherKit.Rewrite.lpx, enabled=true
 # 若你的 iOS 版本强制走 WeatherKit v3 接口且云端未覆盖，可关闭上一行并启用下方本地 v4 β 版（进插件参数将算法改为美标/国标 InstantCast 并关日志）
-;https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0-beta5/iRingo.WeatherKit.lpx, enabled=true
+# https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0-beta5/iRingo.WeatherKit.lpx, enabled=true
 https://raw.githubusercontent.com/NSRingo/MapKit/main/modules/iRingo.MapKit.Rewrite.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/TestFlightRegionUnlock.lpx, policy=DIRECT, enabled=true
 
 # ==================== 3. 奶思 730 款 App & 小程序去广告总合集（已实测 91/91 有效 JS 全 200、36/36 IP 全带 no-resolve、含 YouTube/Spotify/B站/微信外链等零重叠接管） ====================
 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/blockAds.plugin, enabled=true
 # 兼容备选：若 Loon 版本低于 3.5.1 (978) 无法解析新表达式语法，请注释上一行并启用下行经典版
-;https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/blockAdsV1.plugin, enabled=true
+# https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/blockAdsV1.plugin, enabled=true
 
 # ==================== 4. 无冲突补充增强（奶思合集未覆盖的独立功能） ====================
 https://kelee.one/Tool/Loon/Lpx/Spotify_lyrics_translation.lpx, enabled=true
