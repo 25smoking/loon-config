@@ -1,6 +1,6 @@
 # Rule Set: DirectCN
 # Description: 国内域名直连（MetaCubeX geolocation-cn + Sukka domestic 核心国内大厂库[自动剔除海外冲突] + 游戏国服CDN + 群晖 + Nvidia@CN + Apple@CN + Microsoft@CN）
-# Total Rules: 5071
+# Total Rules: 5074
 
 DOMAIN,a1.mzstatic.com
 DOMAIN,a2.mzstatic.com
@@ -635,6 +635,8 @@ DOMAIN-SUFFIX,71.am.com
 DOMAIN-SUFFIX,714.com
 DOMAIN-SUFFIX,71acg.com
 DOMAIN-SUFFIX,71acg.net
+DOMAIN-SUFFIX,71edge.com
+DOMAIN-SUFFIX,71edge.net
 DOMAIN-SUFFIX,71shi.net
 DOMAIN-SUFFIX,7230.com
 DOMAIN-SUFFIX,72byte.com
@@ -4538,6 +4540,7 @@ DOMAIN-SUFFIX,wuuxiang.com
 DOMAIN-SUFFIX,wuximediaglobal.com
 DOMAIN-SUFFIX,wuyou.net
 DOMAIN-SUFFIX,wxdw.top
+DOMAIN-SUFFIX,wxlivecdn.com
 DOMAIN-SUFFIX,wxsbank.com
 DOMAIN-SUFFIX,wxzq.com
 DOMAIN-SUFFIX,wywyx.com
