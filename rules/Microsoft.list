@@ -1,6 +1,6 @@
 # Rule Set: Microsoft
 # Description: Microsoft 海外服务（国内部分已在 DirectCN 直连）
-# Total Rules: 423
+# Total Rules: 426
 
 DOMAIN,aurora-customization-usw2.lithium.com
 DOMAIN,img-prod-cms-rt-microsoft-com.akamaized.net
@@ -13,6 +13,7 @@ DOMAIN,statics-marketingsites-eus-ms-com.akamaized.net
 DOMAIN,statics-marketingsites-wcus-ms-com.akamaized.net
 DOMAIN,vsmarketplacebadge.apphb.com
 DOMAIN-SUFFIX,1drv.com
+DOMAIN-SUFFIX,1drv.ms
 DOMAIN-SUFFIX,a-msedge.net
 DOMAIN-SUFFIX,aadrm.com
 DOMAIN-SUFFIX,adaptivecards.io
@@ -320,9 +321,12 @@ DOMAIN-SUFFIX,office.net
 DOMAIN-SUFFIX,office365.com
 DOMAIN-SUFFIX,office365love.com
 DOMAIN-SUFFIX,office365tw.com
-DOMAIN-SUFFIX,onedrive
+DOMAIN-SUFFIX,onedrive.co
+DOMAIN-SUFFIX,onedrive.co.uk
 DOMAIN-SUFFIX,onedrive.com
-DOMAIN-SUFFIX,onedriveupdater
+DOMAIN-SUFFIX,onedrive.eu
+DOMAIN-SUFFIX,onedrive.net
+DOMAIN-SUFFIX,onedrive.org
 DOMAIN-SUFFIX,onenote.com
 DOMAIN-SUFFIX,onenote.net
 DOMAIN-SUFFIX,onestore.ms
@@ -365,7 +369,6 @@ DOMAIN-SUFFIX,skypeassets.com
 DOMAIN-SUFFIX,skypeassets.net
 DOMAIN-SUFFIX,skypedata.akadns.net
 DOMAIN-SUFFIX,spo-msedge.net
-DOMAIN-SUFFIX,spoprod-a.akamaihd.net
 DOMAIN-SUFFIX,sprinklesapp.com
 DOMAIN-SUFFIX,sqlserveronlinux.com
 DOMAIN-SUFFIX,staffhub.ms

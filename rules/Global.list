@@ -1,6 +1,6 @@
 # Rule Set: Global
 # Description: 海外通用代理域名（geolocation-!cn + Crypto + PayPal + Patreon + EHentai，先于 GEOIP 命中）
-# Total Rules: 22477
+# Total Rules: 22458
 
 DOMAIN,1password.drift.click
 DOMAIN,adobeereg.com
@@ -221,7 +221,6 @@ DOMAIN-SUFFIX,1bigclub.com
 DOMAIN-SUFFIX,1bokeponline.top
 DOMAIN-SUFFIX,1classtube.com
 DOMAIN-SUFFIX,1degree.com.au
-DOMAIN-SUFFIX,1drv.ms
 DOMAIN-SUFFIX,1inch.io
 DOMAIN-SUFFIX,1infra.net
 DOMAIN-SUFFIX,1jjdg2.vip
@@ -871,6 +870,7 @@ DOMAIN-SUFFIX,adidasspecialtysports.sk
 DOMAIN-SUFFIX,adidastabletennis.com
 DOMAIN-SUFFIX,adidasusnews.com
 DOMAIN-SUFFIX,adinst.com
+DOMAIN-SUFFIX,admin.recaptcha.net
 DOMAIN-SUFFIX,adobe-aemassets-value.com
 DOMAIN-SUFFIX,adobe-audience-finder.com
 DOMAIN-SUFFIX,adobe-video-partner-finder.com
@@ -1796,9 +1796,12 @@ DOMAIN-SUFFIX,apartmentratings.com
 DOMAIN-SUFFIX,apartments.com
 DOMAIN-SUFFIX,apat1989.org
 DOMAIN-SUFFIX,apexprint.com.hk
+DOMAIN-SUFFIX,api-secure.recaptcha.net
+DOMAIN-SUFFIX,api-verify.recaptcha.net
 DOMAIN-SUFFIX,api.moomoobull.com
 DOMAIN-SUFFIX,api.news
 DOMAIN-SUFFIX,api.palworldgame.com
+DOMAIN-SUFFIX,api.recaptcha.net
 DOMAIN-SUFFIX,api.shuaiapi.com
 DOMAIN-SUFFIX,apiary.io
 DOMAIN-SUFFIX,apiauto.ru
@@ -1848,7 +1851,6 @@ DOMAIN-SUFFIX,appleinsider.com
 DOMAIN-SUFFIX,appmedia.jp
 DOMAIN-SUFFIX,approvedusedbmw.com
 DOMAIN-SUFFIX,apps.evozi.com
-DOMAIN-SUFFIX,apps5.oingo.com
 DOMAIN-SUFFIX,appshopper.com
 DOMAIN-SUFFIX,appsmail.ru
 DOMAIN-SUFFIX,appsocks.net
@@ -2257,7 +2259,6 @@ DOMAIN-SUFFIX,av69.us
 DOMAIN-SUFFIX,av6k.com
 DOMAIN-SUFFIX,av6k.vip
 DOMAIN-SUFFIX,avaaz.org
-DOMAIN-SUFFIX,avail.googleflights.net
 DOMAIN-SUFFIX,avangard.ru
 DOMAIN-SUFFIX,avast.com
 DOMAIN-SUFFIX,avatara.com
@@ -4599,7 +4600,6 @@ DOMAIN-SUFFIX,clearsurance.com
 DOMAIN-SUFFIX,clementine-player.org
 DOMAIN-SUFFIX,click-sec.com
 DOMAIN-SUFFIX,clickedu.co.uk
-DOMAIN-SUFFIX,clickserve.cc-dt.com
 DOMAIN-SUFFIX,climate-server.com
 DOMAIN-SUFFIX,clinica-tibet.ru
 DOMAIN-SUFFIX,clinical-videos.com
@@ -5201,7 +5201,6 @@ DOMAIN-SUFFIX,darksidemagazine.com
 DOMAIN-SUFFIX,darmau.co
 DOMAIN-SUFFIX,darpa.mil
 DOMAIN-SUFFIX,darrenliuwei.com
-DOMAIN-SUFFIX,dartsearch-cn.net
 DOMAIN-SUFFIX,darwindimensions.com
 DOMAIN-SUFFIX,dasaob.online
 DOMAIN-SUFFIX,dash.ai
@@ -8352,7 +8351,6 @@ DOMAIN-SUFFIX,golos-ameriki.ru
 DOMAIN-SUFFIX,golosameriki.com
 DOMAIN-SUFFIX,gongkou-cc.sbs
 DOMAIN-SUFFIX,gongm.in
-DOMAIN-SUFFIX,gongyichuangyi.net
 DOMAIN-SUFFIX,gonike.com
 DOMAIN-SUFFIX,gonzo-movies.com
 DOMAIN-SUFFIX,gonzo.com
@@ -8383,12 +8381,9 @@ DOMAIN-SUFFIX,google.mx
 DOMAIN-SUFFIX,google.tk
 DOMAIN-SUFFIX,google.us
 DOMAIN-SUFFIX,google.vn
-DOMAIN-SUFFIX,googleapis-cn.com
-DOMAIN-SUFFIX,googleapps-cn.com
 DOMAIN-SUFFIX,googleartproject.com
 DOMAIN-SUFFIX,googlecensorship.org
 DOMAIN-SUFFIX,googlechinawebmaster.com
-DOMAIN-SUFFIX,googleflights-cn.net
 DOMAIN-SUFFIX,googlegroups.com
 DOMAIN-SUFFIX,googlehosted.com
 DOMAIN-SUFFIX,googleideas.com
@@ -8526,9 +8521,7 @@ DOMAIN-SUFFIX,gsearch.media
 DOMAIN-SUFFIX,gshow.com
 DOMAIN-SUFFIX,gshow.com.br
 DOMAIN-SUFFIX,gslink.us
-DOMAIN-SUFFIX,gstatic-cn.com
 DOMAIN-SUFFIX,gt536.top
-DOMAIN-SUFFIX,gtm.oasisfeng.com
 DOMAIN-SUFFIX,gtricks.com
 DOMAIN-SUFFIX,gtv.org
 DOMAIN-SUFFIX,gtv1.org
@@ -14241,11 +14234,6 @@ DOMAIN-SUFFIX,one889.app
 DOMAIN-SUFFIX,oneapi.com
 DOMAIN-SUFFIX,oneapi.io
 DOMAIN-SUFFIX,onedinesfree.com
-DOMAIN-SUFFIX,onedrive.co
-DOMAIN-SUFFIX,onedrive.co.uk
-DOMAIN-SUFFIX,onedrive.eu
-DOMAIN-SUFFIX,onedrive.net
-DOMAIN-SUFFIX,onedrive.org
 DOMAIN-SUFFIX,onejapanese.com
 DOMAIN-SUFFIX,onejav.com
 DOMAIN-SUFFIX,onekey-asset.com
@@ -15833,7 +15821,6 @@ DOMAIN-SUFFIX,qianglie.com
 DOMAIN-SUFFIX,qiangwaikan.com
 DOMAIN-SUFFIX,qiangyou.org
 DOMAIN-SUFFIX,qianmo.tw
-DOMAIN-SUFFIX,qiao-cn.com
 DOMAIN-SUFFIX,qinav.com
 DOMAIN-SUFFIX,qingse.one
 DOMAIN-SUFFIX,qise100.com
@@ -15856,7 +15843,6 @@ DOMAIN-SUFFIX,qoos.com
 DOMAIN-SUFFIX,qorno.com
 DOMAIN-SUFFIX,qporno.xxx
 DOMAIN-SUFFIX,qprize.com
-DOMAIN-SUFFIX,qpx.googleflights.net
 DOMAIN-SUFFIX,qq.co.za
 DOMAIN-SUFFIX,qq33qq.com
 DOMAIN-SUFFIX,qqbs.asia
@@ -16152,8 +16138,6 @@ DOMAIN-SUFFIX,reaxys.com
 DOMAIN-SUFFIX,rebates.jp
 DOMAIN-SUFFIX,rebirth-fy.com
 DOMAIN-SUFFIX,rebrandly.com
-DOMAIN-SUFFIX,recaptcha-cn.net
-DOMAIN-SUFFIX,recaptcha.net
 DOMAIN-SUFFIX,recelebrity.com
 DOMAIN-SUFFIX,reckitt.net
 DOMAIN-SUFFIX,reckittbenckiser.com
@@ -18175,7 +18159,6 @@ DOMAIN-SUFFIX,superpages.com
 DOMAIN-SUFFIX,supersexeamateur.com
 DOMAIN-SUFFIX,supersrv.de
 DOMAIN-SUFFIX,superstation.com.tw
-DOMAIN-SUFFIX,supertop.co
 DOMAIN-SUFFIX,superuser.com
 DOMAIN-SUFFIX,supervpn.net
 DOMAIN-SUFFIX,superzooi.com
@@ -21204,7 +21187,6 @@ DOMAIN-SUFFIX,www.ajsands.com
 DOMAIN-SUFFIX,www.antd.org
 DOMAIN-SUFFIX,www.aolnews.com
 DOMAIN-SUFFIX,www.cmoinc.org
-DOMAIN-SUFFIX,www.destinationurl.com
 DOMAIN-SUFFIX,www.eastturkistan.net
 DOMAIN-SUFFIX,www.gmiddle.com
 DOMAIN-SUFFIX,www.gmiddle.net
@@ -21215,7 +21197,6 @@ DOMAIN-SUFFIX,www.monlamit.org
 DOMAIN-SUFFIX,www.moztw.org
 DOMAIN-SUFFIX,www.oxid.it
 DOMAIN-SUFFIX,www.powerpointninja.com
-DOMAIN-SUFFIX,www.pxcc.com
 DOMAIN-SUFFIX,www.s4miniarchive.com
 DOMAIN-SUFFIX,www.sb
 DOMAIN-SUFFIX,www.tablesgenerator.com
